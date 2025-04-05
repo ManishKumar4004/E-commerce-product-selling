@@ -1,0 +1,33 @@
+package com.indeed.server.controller;
+
+import com.indeed.server.constants.APIConstants;
+import com.indeed.server.dto.PostDTO;
+import com.indeed.server.model.PostModel;
+import com.indeed.server.service.PostService;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+// import org.apache.juli.logging.Log;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@Slf4j
+@CrossOrigin
+@RequiredArgsConstructor
+public class PostController {
+
+    final PostService postService;
+
+    @PostMapping(APIConstants.Save_POST)
+    public PostModel savepost(@Valid @RequestBody PostDTO postDTORequest){
+        log.info("saving post ######");
+        return this.postService.savePost(postDTORequest);
+    }
+    @GetMapping(APIConstants.GET_ALL_POSTS)
+    public List<PostModel> getAllPosts(){
+        log.info("Getting all posts ########");
+        return this.postService.getAllPosts();
+    }
+}
