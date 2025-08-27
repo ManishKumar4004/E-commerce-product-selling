@@ -6,6 +6,7 @@ import com.indeed.server.model.PostModel;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.Collections;
 import java.util.List;
 
 @Service
@@ -21,7 +22,7 @@ public class PostServiceImpl implements PostService {
         postModel.setProfile(postDTO.getProfile());
         postModel.setDescription(postDTO.getDescription());
         postModel.setSalary(postDTO.getSalary());
-        postModel.setTechnology(postDTO.getTechnology());
+        postModel.setTechnology(Collections.singletonList(String.valueOf(postDTO.getTechnology())));
         postModel.setType(postDTO.getType());
         postModel.setExperience(postDTO.getExperience());
 

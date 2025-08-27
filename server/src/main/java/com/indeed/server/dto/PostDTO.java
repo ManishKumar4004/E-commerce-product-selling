@@ -3,6 +3,8 @@ package com.indeed.server.dto;
 import lombok.Data;
 import lombok.Setter;
 
+import java.util.List;
+
 @Data //it generate the getter,setter and constructer etc automatically.
 public class PostDTO {
     private String profile;
@@ -13,7 +15,7 @@ public class PostDTO {
 
     private String experience;
 
-    private String technology[];
+    private List<String> technology;
 
     private String salary;
 }

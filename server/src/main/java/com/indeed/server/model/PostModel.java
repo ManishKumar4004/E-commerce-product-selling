@@ -3,14 +3,13 @@ package com.indeed.server.model;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
-import lombok.Getter;
-import lombok.Setter;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.util.Date;
-@Setter
-@Getter
+import java.util.List;
+//@Setter
+//@Getter
 
 @Document(collection = "posts")
 @Data
@@ -44,7 +43,15 @@ public class PostModel {
 //    @Getter
     @NotNull
     @NotEmpty
-    private String technology[];
+    private List<String> technology;
+
+    public List<String> getTechnology() {
+        return technology;
+    }
+
+    public void setTechnology(List<String> technology) {
+        this.technology = technology;
+    }
 
 //    @Setter
 //    @Getter
@@ -54,6 +61,5 @@ public class PostModel {
 
     @CreatedDate
     private Date createdAt;
-
 
 }

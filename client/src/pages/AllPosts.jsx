@@ -47,19 +47,20 @@ const AllPosts = ()=>{
         getData();
     },[])
     return (
+        
         <>
         <Header />
         <SearchWrapper>
-            <InputBase placeholder="Search by Job Title" onChange={(e)=>setText(e.target.value)}>
-            </InputBase>
+            <InputBase placeholder="Search by Job Title" onChange={(e)=>setText(e.target.value)}/>
+        
         </SearchWrapper>
         <PostWrapper>
             {
               posts.filter(post=>post.profile.toLowerCase().includes(text.toLowerCase())).map(post=>(
                 <Card>
                     <CardContent>
-                        <Typography>varient="h5"{post.profile}</Typography>
-                        <Typography>{post.type==="office" ? "Remote" : "Office"}</Typography>
+                        <Typography variant="h5">{post.profile}</Typography>
+                        <Typography>{post.type==="offline" ? "Remote" : "Office"}</Typography>
                         <Typography>Salary:{post.salary}</Typography>
                         <Typography 
                         style={{color:'#6f6f6f',margin : '10px 0'}}

@@ -4,7 +4,7 @@ import Createpost from "./pages/Createpost.jsx";
 import Home from "./pages/Home.jsx";
 import {BrowserRouter as Router,Routes,Route} from 'react-router-dom';
 import { routhpath } from "./routes/route.js";
-import AllPosts from "./pages/AllPosts.jsx";
+import AllPosts from "./pages/AllPosts";
 // import Header from './components/Header.jsx';
 function App() {
   return (

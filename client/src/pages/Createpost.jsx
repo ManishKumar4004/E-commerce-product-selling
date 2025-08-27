@@ -46,14 +46,14 @@ const FormWrapper = styled(Box)({
     }
 
     const options = {
-        type:["Online","Offline"],
+        type:["Remote","Offline"],
         experience:["0-2 years","3-5 years","5-8 years","8 and more years"],
         technology:["java","Javascript","angular","React","Node.js","Docker","Aws","Html","CSS","Spring boot","c","pyhton"],
         salary :["Rs 0-30000","Rs 30000-500000","Rs 500000-800000","Rs 800000-1300000"],
     }
     const Createpost = () =>{
 
-    const [data,setData]=useState({});
+    const [data,setData]=useState(defaultObj);
     const navigate=useNavigate();
 
     const image = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTH3zkKYlIHjjoQrE4e-a5xiJIaK0reWlcDhewsx8rjV87d8M82"
@@ -108,11 +108,14 @@ const FormWrapper = styled(Box)({
                label="Technology"
                id="JOb-technology-label"
                value={data.technology}
-               handleChange={handleChange }
+               //handleChange={handleChange }
+               handleChange={(e) =>
+               setData({ ...data, technology: e.target.value }) // array set hoga
+  }
             //    name="type"
                options={options.technology}
                name="technology"
-            //    Multiple
+               multiple
                 />
                <Dropdown
                label="salary"
@@ -123,7 +126,7 @@ const FormWrapper = styled(Box)({
                options={options.salary}
                name="salary"
                 />
-               <Button onClick={()=>saveJob} variant="contained">Save Job</Button>
+               <Button onClick={()=>saveJob()} variant="contained">Save Job</Button>
             </FormWrapper>
         </Component>
         </>
